@@ -256,9 +256,10 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewroea";
   const shop = $("#shop");
   const founding = $("#founding");
   const heroEl = $(".hero");
+  const finePrint = $(".footer__fine");
   const visible = new Map();
   const updateBar = () => {
-    const show = !visible.get(heroEl) && !visible.get(shop) && !visible.get(founding) && !$("#drawer").open;
+    const show = !visible.get(heroEl) && !visible.get(shop) && !visible.get(founding) && !visible.get(finePrint) && !$("#drawer").open;
     bar.classList.toggle("is-on", show);
     bar.setAttribute("aria-hidden", String(!show));
     barBtn.tabIndex = show ? 0 : -1;
@@ -267,7 +268,7 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewroea";
     entries.forEach((e) => visible.set(e.target, e.isIntersecting));
     updateBar();
   }, { threshold: 0 });
-  [heroEl, shop, founding].forEach((el) => el && bio.observe(el));
+  [heroEl, shop, founding, finePrint].forEach((el) => el && bio.observe(el));
   window.addEventListener("scroll", updateBar, { passive: true });
 
   /* ---------- Drawer ---------- */
