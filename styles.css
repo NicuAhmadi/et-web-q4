@@ -451,6 +451,8 @@ p:last-child { margin-bottom: 0; }
 .footer__links a:hover, .footer__links button:hover { color: var(--cream); }
 .footer__mark { font-family: var(--serif); letter-spacing: -.03em; line-height: .85; font-size: clamp(90px, 19vw, 330px); color: rgba(242, 236, 227, .07); white-space: nowrap; margin: 30px 0 36px; }
 .footer__fine { font-size: 12px; margin: 0; }
+.footer__privacy { margin-top: 8px; }
+.footer__privacy a { text-decoration: underline; }
 
 /* ---------- Sticky bar ---------- */
 .stickybar { position: fixed; left: 50%; bottom: 20px; z-index: 40; width: min(700px, calc(100% - 24px)); transform: translate(-50%, 170%); transition: transform .8s var(--ease); }

@@ -24,6 +24,17 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewroea";
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Analytics ----------
+     Google Analytics events: preorder_open, preorder_submit, waitlist_submit.
+     Never pass names or emails here. */
+  const track = (event, params) => { if (typeof window.gtag === "function") window.gtag("event", event, params); };
+  const ctaLocation = (el) =>
+    el.closest(".announce") ? "announcement"
+      : el.closest(".stickybar") ? "sticky_bar"
+      : el.closest(".footer") ? "footer"
+      : el.closest(".hero") ? "hero"
+      : el.closest("section[id]")?.id || (el.closest("header") ? "header" : "other");
+
   /* ---------- Offer values ---------- */
   const money = (n) => `$${n}`;
   const offerText = {
@@ -261,8 +272,9 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewroea";
 
   /* ---------- Drawer ---------- */
   const drawer = $("#drawer");
-  const openDrawer = () => {
+  const openDrawer = (e) => {
     if (drawer.open) return;
+    track("preorder_open", { link_location: ctaLocation(e.currentTarget), version: versionField.value });
     drawer.classList.remove("is-closing");
     syncSummary();
     drawer.showModal();
@@ -371,6 +383,8 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewroea";
           body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (payload.version === "18-22L") track("waitlist_submit", { version: payload.version });
+        else track("preorder_submit", { version: payload.version, value: OFFER.founding, currency: "USD" });
       } else {
         console.info("[Everyday 20] Demo mode: FORM_ENDPOINT is not set, so nothing was sent.", payload);
         await new Promise((r) => setTimeout(r, 700));
