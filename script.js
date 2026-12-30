@@ -12,11 +12,11 @@
 const OFFER = { founding: 215, launch: 265, spots: 500 };
 
 /*
- * FORM_ENDPOINT: leave empty for demo mode (nothing is sent; the payload
- * is printed to the browser console). Set it to a URL that accepts a
- * JSON POST to collect real reservations.
+ * FORM_ENDPOINT: where preorders and waitlist signups are sent (Formspree).
+ * Leave empty for demo mode: nothing is sent; the payload is printed to
+ * the browser console.
  */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/moewroea";
 
 (() => {
   "use strict";
